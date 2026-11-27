@@ -31,10 +31,12 @@
   var q = new URLSearchParams(location.search);
   var seg = (location.pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
   var sub = location.hostname.split('.')[0].toLowerCase();
-  var page = MAP[seg] || q.get('page') || MAP[sub] || 'app';
+  var page = MAP[seg] || MAP[sub] || '';
+  if (!page) { location.replace('/'); }
   var KEY = 'beone.wrap.' + page;
   var tok = q.get('t') || '';
   try { if (!tok) tok = localStorage.getItem(KEY) || ''; else localStorage.setItem(KEY, tok); } catch (e) {}
+  if (!page) throw 0;
   var src = EXEC + '?' + (page !== 'app' ? 'page=' + page : '') + (tok ? (page !== 'app' ? '&' : '') + 't=' + encodeURIComponent(tok) : '');
   var fr = document.getElementById('app');
   fr.src = src;
