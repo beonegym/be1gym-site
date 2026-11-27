@@ -20,6 +20,8 @@
   a { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0; padding: 16px; border-radius: 16px; text-decoration: none; font-weight: 800; font-size: 18px; color: #fff; background: #17171a; border: 1px solid #2a2a2e; }
   a.p { background: #c8f031; color: #0b0b0c; border-color: #c8f031; }
   small { display: block; margin-top: 26px; color: #6b7280; }
+  a.apk { margin-top: 18px; background: #1a2b12; border-color: #3ddc84; color: #3ddc84; }
+  a.apk[hidden] { display: none; }
   .join { margin: 26px 0 -2px; color: #c8f031; font-weight: 800; font-size: 17px; }
   a.lab { flex-direction: column; gap: 4px; padding: 18px 16px; background: linear-gradient(150deg, #1d2510, #111214 70%); border: 1.5px solid rgba(200,240,49,.55); box-shadow: 0 0 40px rgba(200,240,49,.12); }
   a.lab .lb-t { font-size: 19px; color: #c8f031; }
@@ -38,10 +40,12 @@
   <a href="/staff">👤 بوابة الطاقم</a>
   <div class="join">لسا مش مشترك؟</div>
   <a class="lab" href="/lab"><span class="lb-t">فوت هون 👈 مختبر BE ONE 🔬</span><span class="lb-s">اكتشف مؤشر لياقتك مجاناً بدقيقة + جلسة تقييم مجانية 🎟️</span></a>
+  <a class="apk" id="apk" href="/beone.apk" hidden>🤖 حمّل تطبيق BE ONE للأندرويد</a>
   <div class="perks"><b>✨ مزايا إضافية في BE ONE GYM</b>
     <span>📶 إنترنت فائق السرعة</span><span>🔌 شحن الأجهزة الإلكترونية</span><span>⚽ مشاهدة المباريات</span><span>☕ مشروبات ووجبات في ردهة واستراحة BE ONE</span></div>
   <small>@be1gym · <a href="/privacy.html" style="display:inline;padding:0;margin:0;border:0;background:none;font-size:inherit;color:#6b7280">الخصوصية</a></small>
 </div></main>
+<script>(function(){var a=document.getElementById("apk");var sa=window.matchMedia&&matchMedia("(display-mode: standalone)").matches;var inApp=document.referrer.indexOf("android-app://")===0;if(/Android/i.test(navigator.userAgent)&&!sa&&!inApp)a.hidden=false;})();</script>
 <script>if("serviceWorker" in navigator){try{navigator.serviceWorker.register("/sw.js")}catch(e){}}</script>
 </body>
 </html>
