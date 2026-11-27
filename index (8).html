@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BE ONE GYM</title>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; min-height: 100%; background: #0b0b0c; color: #fff; font-family: Cairo, Tahoma, sans-serif; }
+  main { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; box-sizing: border-box; }
+  .box { width: 100%; max-width: 420px; text-align: center; }
+  img { width: 130px; height: 130px; border-radius: 30px; }
+  h1 { margin: 14px 0 4px; font-size: 26px; }
+  p { margin: 0 0 26px; color: #9ca3af; }
+  a { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0; padding: 16px; border-radius: 16px; text-decoration: none; font-weight: 800; font-size: 18px; color: #fff; background: #17171a; border: 1px solid #2a2a2e; }
+  a.p { background: #c8f031; color: #0b0b0c; border-color: #c8f031; }
+  small { display: block; margin-top: 26px; color: #6b7280; }
+  a.lab { flex-direction: column; gap: 4px; padding: 18px 16px; background: linear-gradient(150deg, #1d2510, #111214 70%); border: 1.5px solid rgba(200,240,49,.55); box-shadow: 0 0 40px rgba(200,240,49,.12); }
+  a.lab .lb-t { font-size: 19px; color: #c8f031; }
+  a.lab .lb-s { font-size: 14px; font-weight: 600; color: #cfd3d8; }
+  .perks { margin-top: 22px; padding: 14px; border-radius: 18px; background: #121315; border: 1px solid #23252a; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .perks b { width: 100%; color: #c8f031; font-size: 15px; }
+  .perks span { font-size: 13px; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.05); color: #d9dce0; }
+</style>
+</head>
+<body>
+<main><div class="box">
+  <img src="/icon-512.png" alt="BE ONE GYM">
+  <h1>BE ONE GYM</h1>
+  <p>اختر بوابتك</p>
+  <a class="lab" href="/lab"><span class="lb-t">🔬 جديد عندنا؟ جرّب مختبر BE ONE</span><span class="lb-s">اكتشف مؤشر لياقتك مجاناً بدقيقة + جلسة تقييم مجانية 🎟️</span></a>
+  <a class="p" href="/member">🏋️ بوابة المشتركين</a>
+  <a href="/staff">👤 بوابة الطاقم</a>
+  <div class="perks"><b>مجاناً لكل مشتركينا</b>
+    <span>📶 إنترنت فائق السرعة</span><span>🔌 شحن الأجهزة الإلكترونية</span><span>⚽ مشاهدة المباريات</span><span>☕ مشروبات ووجبات في ردهة واستراحة BE ONE</span></div>
+  <small>@be1gym · <a href="/privacy.html" style="display:inline;padding:0;margin:0;border:0;background:none;font-size:inherit;color:#6b7280">الخصوصية</a></small>
+</div></main>
+<script>if("serviceWorker" in navigator){try{navigator.serviceWorker.register("/sw.js")}catch(e){}}</script>
+</body>
+</html>

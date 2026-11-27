@@ -2,7 +2,7 @@
 (function () {
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('/sw.js'); } catch (e) {} }
   var seg = (location.pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
-  if (!seg || seg === 'kiosk' || seg === 'privacy.html') return;
+  if (!seg || seg === 'kiosk' || seg === 'lab' || seg === 'privacy.html') return;
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   if (standalone) return;
   var KEY = 'beone.inst.hide';
