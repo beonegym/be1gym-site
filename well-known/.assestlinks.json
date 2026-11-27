@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.be1gym.twa",
-        "sha256_cert_fingerprints": ["A4:5F:1B:39:67:F5:64:3B:D1:85:F8:18:E9:8D:3C:3A:97:E5:BA:8E:1C:40:B0:E8:78:0F:9F:AC:E2:A6:DB:18"]
-      }
-    }]
