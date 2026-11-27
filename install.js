@@ -38,12 +38,23 @@
     var g = document.createElement('div'); g.id = 'bg';
     var body = inApp || !iosSafari
       ? '<h3>افتح الرابط في Safari أولاً</h3><ol><li>اضغط <b>⋯</b> أو <b>⋮</b> فوق الصفحة</li><li>اختر <b>فتح في Safari</b> (Open in Safari)</li><li>ثم اتبع خطوات التثبيت</li></ol><button class="p" id="bgc">📋 نسخ الرابط</button>'
-      : '<h3>ثبّت تطبيق BE ONE GYM على الآيفون</h3><video src="/install-iphone.mp4" autoplay muted loop playsinline controls></video>' +
+      : '<h3>ثبّت تطبيق BE ONE GYM على الآيفون</h3><div style="position:relative"><video id="bgv" src="/install-iphone.mp4" playsinline controls preload="auto"></video><button id="bgs" style="display:none;position:absolute;top:10px;right:10px;width:auto;margin:0;padding:8px 14px;border-radius:999px;background:#c8f031;color:#0b0b0c;font:700 14px system-ui">🔊 شغّل الصوت</button></div>' +
         '<ol><li>اضغط زر المشاركة ' + SHARE + ' أسفل الشاشة <small style="color:#a1a1aa">(بالإصدار الجديد: <b>⋯</b> ثم «مشاركة»)</small></li><li>انزل واختر <b>إضافة إلى الشاشة الرئيسية</b></li><li>اضغط <b>إضافة</b> فوق — وصار التطبيق على شاشتك 🎉</li></ol>';
     g.innerHTML = '<div class="c">' + body + '<button class="g" id="bgx">إغلاق</button></div>';
     document.body.appendChild(g);
     g.onclick = function (e) { if (e.target === g) g.remove(); };
     g.querySelector('#bgx').onclick = function () { g.remove(); };
+    var v = g.querySelector('#bgv');
+    if (v) {
+      var snd = g.querySelector('#bgs');
+      v.muted = false; v.volume = 1;
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () { v.muted = true; v.play(); snd.style.display = 'block'; });
+      snd.onclick = function () { v.muted = false; v.currentTime = 0; v.play(); snd.style.display = 'none'; };
+      v.onvolumechange = function () { if (!v.muted) snd.style.display = 'none'; };
+      g.querySelector('#bgx').onclick = function () { v.pause(); g.remove(); };
+      g.onclick = function (e) { if (e.target === g) { v.pause(); g.remove(); } };
+    }
     var cp = g.querySelector('#bgc');
     if (cp) cp.onclick = function () { try { navigator.clipboard.writeText(location.href); cp.textContent = '✅ تم النسخ — الصقه في Safari'; } catch (e) {} };
   }
