@@ -2,56 +2,46 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>BE ONE GYM — الإدارة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BE ONE GYM</title>
 <meta name="theme-color" content="#0b0b0c">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="BE ONE Admin">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/admin/manifest.json">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; height: 100%; background: #0b0b0c; overflow: hidden; }
-  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
-  #ld { position: fixed; inset: 0; display: grid; place-items: center; background: #0b0b0c; z-index: 2; transition: opacity .4s; }
-  #ld img { width: 120px; height: 120px; border-radius: 28px; }
-  #ld i { display: block; width: 34px; height: 34px; margin: 18px auto 0; border: 3px solid #2a2a2e; border-top-color: #c8f031; border-radius: 50%; animation: s 0.8s linear infinite; }
-  @keyframes s { to { transform: rotate(360deg); } }
+  html, body { margin: 0; min-height: 100%; background: #0b0b0c; color: #fff; font-family: Cairo, Tahoma, sans-serif; }
+  main { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; box-sizing: border-box; }
+  .box { width: 100%; max-width: 420px; text-align: center; }
+  img { width: 130px; height: 130px; border-radius: 30px; }
+  h1 { margin: 14px 0 4px; font-size: 26px; }
+  p { margin: 0 0 26px; color: #9ca3af; }
+  a { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0; padding: 16px; border-radius: 16px; text-decoration: none; font-weight: 800; font-size: 18px; color: #fff; background: #17171a; border: 1px solid #2a2a2e; }
+  a.p { background: #c8f031; color: #0b0b0c; border-color: #c8f031; }
+  small { display: block; margin-top: 26px; color: #6b7280; }
+  .join { margin: 26px 0 -2px; color: #c8f031; font-weight: 800; font-size: 17px; }
+  a.lab { flex-direction: column; gap: 4px; padding: 18px 16px; background: linear-gradient(150deg, #1d2510, #111214 70%); border: 1.5px solid rgba(200,240,49,.55); box-shadow: 0 0 40px rgba(200,240,49,.12); }
+  a.lab .lb-t { font-size: 19px; color: #c8f031; }
+  a.lab .lb-s { font-size: 14px; font-weight: 600; color: #cfd3d8; }
+  .perks { margin-top: 22px; padding: 14px; border-radius: 18px; background: #121315; border: 1px solid #23252a; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .perks b { width: 100%; color: #c8f031; font-size: 15px; }
+  .perks span { font-size: 13px; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.05); color: #d9dce0; }
 </style>
 </head>
 <body>
-<div id="ld"><div><img src="/icon-192.png" alt=""><i></i></div></div>
-<iframe id="app" title="BE ONE GYM" allow="camera; microphone; clipboard-write; geolocation; fullscreen"></iframe>
-<script src="/config.js"></script>
-<script>
-  var EXEC = window.BEONE_EXEC;
-
-  var MAP = { member: 'member', members: 'member', m: 'member', staff: 'trainer', trainer: 'trainer', team: 'trainer', kiosk: 'kiosk', admin: 'app', app: 'app' };
-  var q = new URLSearchParams(location.search);
-  var seg = (location.pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
-  var sub = location.hostname.split('.')[0].toLowerCase();
-  var page = MAP[seg] || q.get('page') || MAP[sub] || 'app';
-  var KEY = 'beone.wrap.' + page;
-  var tok = q.get('t') || '';
-  try { if (!tok) tok = localStorage.getItem(KEY) || ''; else localStorage.setItem(KEY, tok); } catch (e) {}
-  var src = EXEC + '?' + (page !== 'app' ? 'page=' + page : '') + (tok ? (page !== 'app' ? '&' : '') + 't=' + encodeURIComponent(tok) : '');
-  var fr = document.getElementById('app');
-  fr.src = src;
-  if (q.get('t')) history.replaceState(null, '', location.pathname);
-  function hide() { var l = document.getElementById('ld'); if (l) { l.style.opacity = 0; setTimeout(function () { l.remove(); }, 400); } }
-  fr.addEventListener('load', function () { setTimeout(hide, 600); });
-  setTimeout(hide, 9000);
-  /* النظام يرسل جلسة الدخول هنا لنتذكرها (من خوادم جوجل فقط) */
-  window.addEventListener('message', function (e) {
-    var host = ''; try { host = new URL(e.origin).hostname; } catch (er) {}
-    if (!/\.googleusercontent\.com$/.test(host) && host !== 'script.google.com') return;
-    var d = e.data || {};
-    if (d.beone === 'tok' && d.tok && d.page === page) { try { localStorage.setItem(KEY, d.tok); } catch (er) {} }
-    if (d.beone === 'logout') { try { localStorage.removeItem(KEY); } catch (er) {} }
-  });
-</script>
-<script src="/install.js"></script>
+<main><div class="box">
+  <img src="/icon-512.png" alt="BE ONE GYM">
+  <h1>BE ONE GYM</h1>
+  <p>اختر بوابتك</p>
+  <a class="p" href="/member">🏋️ بوابة المشتركين</a>
+  <a href="/staff">👤 بوابة الطاقم</a>
+  <div class="join">لسا مش مشترك؟</div>
+  <a class="lab" href="/lab"><span class="lb-t">فوت هون 👈 مختبر BE ONE 🔬</span><span class="lb-s">اكتشف مؤشر لياقتك مجاناً بدقيقة + جلسة تقييم مجانية 🎟️</span></a>
+  <div class="perks"><b>✨ مزايا إضافية في BE ONE GYM</b>
+    <span>📶 إنترنت فائق السرعة</span><span>🔌 شحن الأجهزة الإلكترونية</span><span>⚽ مشاهدة المباريات</span><span>☕ مشروبات ووجبات في ردهة واستراحة BE ONE</span></div>
+  <small>@be1gym · <a href="/privacy.html" style="display:inline;padding:0;margin:0;border:0;background:none;font-size:inherit;color:#6b7280">الخصوصية</a></small>
+</div></main>
+<script>if("serviceWorker" in navigator){try{navigator.serviceWorker.register("/sw.js")}catch(e){}}</script>
 </body>
 </html>
