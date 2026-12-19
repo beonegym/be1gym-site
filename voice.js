@@ -3,6 +3,24 @@
    هون صفحة be1gym.com نفسها بتسمع، وبتبعت النص للنظام. */
 (function () {
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  /* اختصار Siri: be1gym.com/admin/?vc=النص — بينفّذ الأمر (بعد تأكيدك) */
+  var pendingCmd = '';
+  /* vb = النص بصيغة Base64 (أثبت من ترميز URL بالاختصارات) */
+  function b64(x) {
+    try {
+      var s = String(x || '').replace(/ /g, '+').replace(/-/g, '+').replace(/_/g, '/').replace(/[^A-Za-z0-9+\/=]/g, '');
+      while (s.length % 4) s += '=';
+      var bin = atob(s), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes);
+    } catch (e) { return ''; }
+  }
+  try {
+    var raw = location.search.slice(1).split('&'), vb = '', vc = '';
+    raw.forEach(function (kv) { var i = kv.indexOf('='), k = i < 0 ? kv : kv.slice(0, i), v = i < 0 ? '' : kv.slice(i + 1); if (k === 'vb') vb = v; if (k === 'vc') { try { vc = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) { vc = v; } } });
+    pendingCmd = String((vb ? b64(decodeURIComponent(vb)) : '') || vc || '').trim().slice(0, 500);
+    if (vb || vc) { var keep = raw.filter(function (kv) { return !/^(vb|vc)=/.test(kv) && kv; }); history.replaceState(null, '', location.pathname + (keep.length ? '?' + keep.join('&') : '')); }
+  } catch (e) {}
   var fr = document.getElementById('app');
   var cur = null, curId = '';
   function okHost(o) { var h = ''; try { h = new URL(o).hostname; } catch (e) {} return /\.googleusercontent\.com$/.test(h) || h === 'script.google.com'; }
@@ -28,7 +46,7 @@
     if (!okHost(e.origin)) return;
     var d = e.data || {};
     if (d.beone !== 'vcCmd') return;
-    if (d.op === 'probe') { send({ op: 'hello', sr: !!SR }); return; }
+    if (d.op === 'probe') { send({ op: 'hello', sr: !!SR }); if (pendingCmd) { var t = pendingCmd; pendingCmd = ''; setTimeout(function () { send({ op: 'cmd', text: t }); }, 300); } return; }
     if (d.op === 'stop') { cancelled[d.id] = 1; if (d.id === curId) stop(); else send({ op: 'end', id: d.id }); return; }
     if (d.op !== 'start') return;
     handle(d);
