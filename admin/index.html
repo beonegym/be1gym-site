@@ -2,6 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self'; frame-src https://script.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>BE ONE GYM — الإدارة</title>
 <meta name="theme-color" content="#0b0b0c">
@@ -38,6 +41,8 @@
   var tok = q.get('t') || '';
   try { if (!tok) tok = localStorage.getItem(KEY) || ''; else localStorage.setItem(KEY, tok); } catch (e) {}
   if (!page) throw 0;
+  /* التطبيق يتذكر آخر بوابة فتحها الجهاز ويفتحها مباشرة المرة الجاية */
+  try { localStorage.setItem('beone.last', { member: '/member', trainer: '/staff', app: '/admin', kiosk: '/kiosk' }[page] || '/'); } catch (e) {}
   var src = EXEC + '?' + (page !== 'app' ? 'page=' + page : '') + (tok ? (page !== 'app' ? '&' : '') + 't=' + encodeURIComponent(tok) : '');
   var fr = document.getElementById('app');
   fr.src = src;
@@ -51,9 +56,10 @@
     if (!/\.googleusercontent\.com$/.test(host) && host !== 'script.google.com') return;
     var d = e.data || {};
     if (d.beone === 'tok' && d.tok && d.page === page) { try { localStorage.setItem(KEY, d.tok); } catch (er) {} }
-    if (d.beone === 'logout') { try { localStorage.removeItem(KEY); } catch (er) {} }
+    if (d.beone === 'logout') { try { localStorage.removeItem(KEY); localStorage.removeItem('beone.last'); } catch (er) {} }
   });
 </script>
+<script src="/voice.js"></script>
 <script src="/install.js"></script>
 </body>
 </html>
