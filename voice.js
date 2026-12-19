@@ -23,25 +23,30 @@
     o.querySelector('a').onclick = function (ev) { ev.preventDefault(); o.remove(); send({ op: 'error', id: d.id, error: 'not-allowed' }); send({ op: 'end', id: d.id }); };
     document.body.appendChild(o);
   }
-  function stop() { if (cur) { var r = cur; cur = null; r.onend = null; r.onresult = null; r.onerror = null; try { r.abort(); } catch (e) {} if (curId) send({ op: 'end', id: curId }); curId = ''; } }
+  function stop() { lastStop = Date.now(); if (cur) { var r = cur; cur = null; r.onend = null; r.onresult = null; r.onerror = null; try { r.abort(); } catch (e) {} if (curId) send({ op: 'end', id: curId }); curId = ''; } }
   window.addEventListener('message', function (e) {
     if (!okHost(e.origin)) return;
     var d = e.data || {};
     if (d.beone !== 'vcCmd') return;
     if (d.op === 'probe') { send({ op: 'hello', sr: !!SR }); return; }
-    if (d.op === 'stop') { if (d.id === curId) stop(); else send({ op: 'end', id: d.id }); return; }
+    if (d.op === 'stop') { cancelled[d.id] = 1; if (d.id === curId) stop(); else send({ op: 'end', id: d.id }); return; }
     if (d.op !== 'start') return;
     handle(d);
   });
+  var lastStop = 0, cancelled = {};
   function handle(d) {
-    stop();
+    /* الآيفون ما بيقبل تسجيل جديد مباشرة بعد إيقاف القديم — بنستنى شوي */
+    if (cur) { stop(); lastStop = Date.now(); }
+    var wait = 450 - (Date.now() - lastStop);
+    if (wait > 0) { setTimeout(function () { if (!cancelled[d.id]) handle(d); }, wait); return; }
+    if (cancelled[d.id]) return;
     if (!SR) { send({ op: 'error', id: d.id, error: 'unsupported' }); send({ op: 'end', id: d.id }); return; }
     var r = new SR(), id = String(d.id || '').slice(0, 40);
-    r.lang = String(d.lang || 'ar-SA').slice(0, 10); r.interimResults = true; r.continuous = !!d.cont; r.maxAlternatives = 1;
+    r.lang = String(d.lang || 'ar-SA').slice(0, 10); r.interimResults = true; r.continuous = !!d.cont; r.maxAlternatives = Math.min(3, Number(d.alts) || 1);
     cur = r; curId = id;
     r.onresult = function (ev) {
       var items = [];
-      for (var i = ev.resultIndex; i < ev.results.length; i++) items.push({ t: ev.results[i][0].transcript, f: ev.results[i].isFinal });
+      for (var i = ev.resultIndex; i < ev.results.length; i++) { var res = ev.results[i], al = []; for (var k = 0; k < res.length && k < 3; k++) al.push(res[k].transcript); items.push({ t: res[0].transcript, f: res.isFinal, a: al }); }
       send({ op: 'result', id: id, idx: ev.resultIndex, items: items });
     };
     r.onerror = function (ev) {
